@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecurePrompt — Admin Console</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="topnav">
+    <div class="nav-brand">
+      <div class="nav-icon">🛡️</div>
+      <div>
+        <div class="nav-title">SecurePrompt</div>
+        <div class="nav-subtitle">Admin Console</div>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="btn-import" title="Import user data">
+        <span>📥</span> Import Data
+      </button>
+      <button class="nav-btn nav-btn-accent" id="btn-generate-demo" title="Generate demo data for demonstration">
+        <span>⚡</span> Generate Demo Data
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="import-file-input" accept=".json" style="display:none" multiple>
+
+  <!-- Summary Cards -->
+  <section class="summary-section">
+    <div class="summary-card">
+      <div class="summary-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">👥</div>
+      <div class="summary-data">
+        <div class="summary-value" id="total-users">0</div>
+        <div class="summary-label">Total Users</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon" style="background: linear-gradient(135deg, #ef4444, #f97316);">🔍</div>
+      <div class="summary-data">
+        <div class="summary-value" id="total-threats">0</div>
+        <div class="summary-label">Total Threats</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">⚠️</div>
+      <div class="summary-data">
+        <div class="summary-value" id="high-risk-count">0</div>
+        <div class="summary-label">High Risk Users</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon" style="background: linear-gradient(135deg, #22c55e, #10b981);">✅</div>
+      <div class="summary-data">
+        <div class="summary-value" id="total-redacted">0</div>
+        <div class="summary-label">Data Redacted</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Grid -->
+  <section class="main-grid">
+    <!-- User Table Panel -->
+    <div class="panel users-panel">
+      <div class="panel-header">
+        <h2>👥 User Registry</h2>
+        <div class="panel-badge" id="user-count-badge">0 users</div>
+      </div>
+      <div class="table-wrapper">
+        <table class="user-table" id="user-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Risk Level</th>
+              <th>Threats</th>
+              <th>Blocked</th>
+              <th>Redacted</th>
+              <th>Last Active</th>
+            </tr>
+          </thead>
+          <tbody id="user-table-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">📊</div>
+          <div class="empty-title">No User Data Yet</div>
+          <div class="empty-desc">Start using SecurePrompt across Chrome profiles, or click "Generate Demo Data" to preview the dashboard.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Detail Panel -->
+    <div class="panel detail-panel" id="detail-panel" style="display:none">
+      <div class="panel-header">
+        <h2 id="detail-title">User Details</h2>
+        <button class="close-btn" id="close-detail">✕</button>
+      </div>
+      
+      <!-- User detail stats -->
+      <div class="detail-stats" id="detail-stats"></div>
+      
+      <!-- PII Type Breakdown -->
+      <div class="detail-section">
+        <h3>📊 PII Type Breakdown</h3>
+        <div class="chart-container" id="pii-chart"></div>
+      </div>
+
+      <!-- Threat Timeline -->
+      <div class="detail-section">
+        <h3>📅 Recent Events</h3>
+        <div class="timeline" id="detail-timeline"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Threat Timeline -->
+  <section class="panel timeline-panel">
+    <div class="panel-header">
+      <h2>🕐 Global Threat Timeline</h2>
+      <div class="panel-badge" id="timeline-count">0 events</div>
+    </div>
+    <div class="global-timeline" id="global-timeline">
+      <div class="empty-state" id="timeline-empty">
+        <div class="empty-icon">🕐</div>
+        <div class="empty-title">No Events Yet</div>
+        <div class="empty-desc">Threat events will appear here in real time.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
